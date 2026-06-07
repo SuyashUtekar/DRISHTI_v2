@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRISHTI - RBI Supervision Gateway</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <h1>DRISHTI <em>Gateway</em></h1>
+                <span class="sub-logo">RBI Database Intelligence Platform</span>
+            </div>
+            
+            <div class="header-controls">
+                <div class="dept-selector-wrapper">
+                    <label for="dept-select">Department:</label>
+                    <select id="dept-select">
+                        <option value="DEPT_EXEC">Executive Director (DEPT_EXEC)</option>
+                        <option value="DEPT_RISK">Risk Management (DEPT_RISK)</option>
+                        <option value="DEPT_FRAUD">Fraud Monitoring (DEPT_FRAUD)</option>
+                        <option value="DEPT_FINTECH">FinTech Department (DEPT_FINTECH)</option>
+                    </select>
+                </div>
+                
+                <div class="connection-pill" id="sqlite-pill">
+                    <span class="pill-dot green"></span> SQLite active
+                </div>
+                <div class="connection-pill" id="mongo-pill">
+                    <span class="pill-dot amber"></span> TinyDB fallback
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Layout -->
+        <main class="main-layout">
+            <!-- Left Panel: Chat Console -->
+            <section class="left-panel chat-console">
+                <div class="panel-header">
+                    <h2>Supervisory Chat Agent</h2>
+                    <button class="btn btn-secondary btn-small" id="clear-chat-btn">Clear Trace</button>
+                </div>
+                
+                <div class="chat-messages-container" id="chat-messages">
+                    <div class="chat-message bot-message message-glass">
+                        <p>Welcome to **DRISHTI**. Select your department context and query bank-entities, outstanding NPAs, fraud delays, compliance audit returns, or regulatory policy circulars. Click any sample query below to begin.</p>
+                        <div class="citations-container">
+                            <span class="citation-badge">System: Loaded</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Query Inputs -->
+                <div class="query-input-area">
+                    <form id="query-form" class="query-form">
+                        <input type="text" id="query-input" placeholder="Query banking metrics, fraud delays or circular details..." required autocomplete="off">
+                        <button type="submit" class="btn btn-accent btn-query" id="send-btn">
+                            Query
+                        </button>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- Right Panel: Visualizer & Diagnostics -->
+            <section class="right-panel flex-col">
+                <!-- Top Split: Data Viz & Spec -->
+                <div class="split-top pane-glass">
+                    <div class="panel-header flex-between">
+                        <h2>Data Visualization</h2>
+                        <span class="metric-tag" id="chart-type-tag">Chart.js</span>
+                    </div>
+                    
+                    <div class="chart-container" id="chart-wrapper">
+                        <canvas id="viz-canvas"></canvas>
+                        <div class="chart-placeholder" id="chart-placeholder-text">
+                            Visual charts appear here for trend-series, distributions, or bank comparisons
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Split: Node Execution Trace -->
+                <div class="split-bottom pane-glass">
+                    <div class="panel-header">
+                        <h2>Graph Pipeline Trace</h2>
+                        <span class="metric-tag" id="latency-tag">0ms</span>
+                    </div>
+                    
+                    <div class="trace-timeline" id="trace-timeline">
+                        <div class="trace-step-placeholder">
+                            Execution trace logs of the 13 agentic nodes will display here during query runs
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Database Seeding Status / Operations Drawer -->
+        <footer class="app-footer pane-glass">
+            <div class="footer-section">
+                <h3>Supervisory Sample Queries</h3>
+                <div class="samples-grid" id="samples-container">
+                    <!-- Dynamic sample queries load -->
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-section footer-stats-hub">
+                <h3>Database Metrics</h3>
+                <div class="db-stats-grid" id="db-stats-grid">
+                    <div><strong>Tables:</strong> bank_entities, npa_accounts, fraud_reports</div>
+                    <div><strong>NoSQL Collections:</strong> bank_complaints, supervisory_alerts</div>
+                </div>
+                <button class="btn btn-secondary btn-small btn-full" id="run-suite-btn">Run Pipeline Tests</button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modal for Test Suite Results -->
+    <div class="modal-backdrop" id="suite-modal">
+        <div class="modal-content pane-glass">
+            <div class="modal-header">
+                <h2>Pipeline Test Suite Diagnostics</h2>
+                <button class="close-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <table class="diagnostics-table">
+                    <thead>
+                        <tr>
+                            <th>Query</th>
+                            <th>Dept</th>
+                            <th>Valid (L1)</th>
+                            <th>Status (L10)</th>
+                            <th>Confidence</th>
+                            <th>Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="test-suite-tbody">
+                        <tr><td colspan="6" style="text-align:center;">Running test harness queries...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
